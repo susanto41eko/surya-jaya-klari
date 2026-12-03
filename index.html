@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surya Jaya - Sayur Segar Online Klari</title>
+  <title>Surya Jaya - Sayur Segar & Sembako Online Klari</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: #f4f7f4; color: #1f2937; padding-bottom: 95px; }
@@ -11,22 +11,75 @@
     header h1 { margin: 0; font-size: 24px; }
     header p { margin: 6px 0 0; font-size: 14px; opacity: 0.95; }
     .badge { display: inline-block; background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-top: 8px; }
-    .container { max-width: 740px; margin: 16px auto; padding: 0 14px; }
-    .section-title { font-size: 18px; font-weight: 700; margin: 18px 0 10px; color: #14532d; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-    .card { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { margin: 0 0 4px; font-size: 15px; }
-    .card .unit { font-size: 12px; color: #6b7280; }
-    .card .price { font-weight: 700; color: #15803d; margin: 8px 0; font-size: 14px; }
-    .qty-control { display: flex; align-items: center; justify-content: space-between; background: #f3f4f6; border-radius: 8px; padding: 4px 8px; }
+    .container { max-width: 780px; margin: 16px auto; padding: 0 14px; }
+    .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 18px 0 10px; }
+    .section-title { font-size: 18px; font-weight: 700; margin: 0; color: #14532d; }
+
+    /* Box Kontak WA Admin */
+    .wa-admin-box { background: #fff; border-radius: 12px; padding: 12px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-left: 4px solid #15803d; }
+    .wa-admin-info { font-size: 13px; line-height: 1.45; }
+    .wa-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .wa-chat-link { background: #16a34a; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .wa-chat-link:hover { background: #15803d; }
+
+    .btn-outline { background: #fff; color: #15803d; border: 1px solid #15803d; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-outline:hover { background: #f0fdf4; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #166534; }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    /* Kotak Contoh Cara Pesan */
+    .guide-box { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 14px; border-left: 4px solid #16a34a; }
+    .guide-title { font-size: 15px; font-weight: 700; color: #14532d; margin-bottom: 8px; }
+    .guide-steps { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: #374151; }
+    .guide-steps li { margin-bottom: 4px; }
+    .refund-note { background: #fef9c3; border: 1px solid #fde047; color: #854d0e; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 12.5px; font-weight: 600; }
+    .sample-wa { background: #f0fdf4; border: 1px dashed #86efac; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: #14532d; white-space: pre-line; }
+
+    /* Filter Kategori */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filter-btn { background: #fff; color: #14532d; border: 1px solid #bbf7d0; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: #15803d; color: #fff; border-color: #15803d; }
+    .cat-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; margin-top: 4px; }
+    .cat-sayuran { background: #dcfce7; color: #166534; }
+    .cat-sembako { background: #fef3c7; color: #92400e; }
+    .cat-ikan-asin { background: #ffedd5; color: #9a3412; }
+    .cat-ikan-basah { background: #dbeafe; color: #1e40af; }
+    .cat-sabun { background: #e0f2fe; color: #075985; }
+    .cat-bahan-kue-plastik { background: #fce7f3; color: #9d174d; }
+    .cat-bumbu-dapur { background: #fef9c3; color: #854d0e; }
+
+    /* Panel Tambah & Edit Katalog */
+    .manage-box { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 12px; border-left: 4px solid #15803d; }
+    .manage-title { font-size: 15px; font-weight: 700; color: #14532d; margin-bottom: 10px; }
+    .manage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .manage-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    /* Tabel Katalog */
+    .catalog-box { background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); overflow-x: auto; }
+    .catalog-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .catalog-table th { background: #15803d; color: #fff; text-align: left; padding: 11px 10px; font-weight: 600; }
+    .catalog-table th:first-child, .catalog-table td:first-child { text-align: center; width: 44px; }
+    .catalog-table td { padding: 12px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+    .catalog-table tr:last-child td { border-bottom: none; }
+    .veg-name { font-weight: 700; color: #111827; font-size: 14px; }
+    .veg-unit { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .row-manage-btns { display: flex; gap: 6px; margin-top: 8px; }
+    .edit-item-btn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .del-item-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .fixed-price { font-weight: 700; color: #15803d; margin-bottom: 6px; font-size: 14px; }
+
+    .qty-control { display: inline-flex; align-items: center; gap: 10px; background: #f3f4f6; border-radius: 8px; padding: 4px 8px; }
     .qty-control button { background: #15803d; color: #fff; border: none; width: 26px; height: 26px; border-radius: 6px; font-size: 16px; cursor: pointer; }
-    .qty-control span { font-weight: 600; font-size: 14px; }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .qty-control span { font-weight: 600; font-size: 14px; min-width: 16px; text-align: center; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
     .preset-btn { border: 1px solid #15803d; background: #fff; color: #15803d; padding: 5px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .preset-btn:hover { background: #15803d; color: #fff; }
-    .budget-row { display: flex; gap: 6px; align-items: center; }
-    .budget-input { width: 100%; padding: 7px 8px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 13px; }
-    .add-budget-btn { background: #16a34a; color: #fff; border: none; padding: 7px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .budget-row { display: flex; gap: 6px; align-items: center; max-width: 240px; }
+    .budget-input { width: 100%; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 12px; }
+    .add-budget-btn { background: #16a34a; color: #fff; border: none; padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
     .cart-box, .form-box, .pay-box { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-top: 16px; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #e5e7eb; font-size: 14px; }
     .cart-item:last-child { border-bottom: none; }
@@ -38,8 +91,8 @@
     .bank-info { font-size: 13px; line-height: 1.4; }
     .copy-btn { background: #15803d; color: #fff; border: none; padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .qris-wrap { text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 14px; margin-top: 10px; }
-    .qris-wrap img { max-width: 240px; width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .checkout-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; max-width: 740px; margin: 0 auto; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .qris-canvas { display: inline-block; background: #fff; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .checkout-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; max-width: 780px; margin: 0 auto; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
     .checkout-btn { background: #16a34a; color: #fff; border: none; padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
     .checkout-btn:hover { background: #15803d; }
   </style>
@@ -47,22 +100,141 @@
 <body>
 
 <header>
-  <h1>🥬 Sayur Online Surya Jaya</h1>
-  <p>Segar Pagi & Sore • Bisa Pilih Harga & Request Budget</p>
+  <h1>🥬 Sayur & Sembako Surya Jaya</h1>
+  <p>Segar Pagi Hari • Bisa Pilih Harga & Request Budget</p>
   <span class="badge">📍 Khusus Area Klari & Sekitarnya</span>
 </header>
 
 <div class="container">
-  <div class="section-title">Katalog Hari Ini</div>
-  <div class="grid" id="product-list"></div>
+  <!-- Kontak WA Admin -->
+  <div class="wa-admin-box">
+    <div class="wa-admin-info">
+      <strong>WA Admin Surya Jaya:</strong> <span>08132185034</span><br/>
+      <span style="font-size:12px; color:#6b7280;">Siap melayani pesanan & konfirmasi pembayaran area Klari</span>
+    </div>
+    <div class="wa-admin-actions">
+      <button type="button" class="copy-btn" onclick="copyText('08132185034', 'WA Admin')">Salin Nomor</button>
+      <a class="wa-chat-link" href="https://wa.me/628132185034" target="_blank" rel="noopener noreferrer">Chat WA Admin</a>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">Katalog Hari Ini</div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button type="button" class="btn-outline" onclick="toggleGuidePanel()">📖 Contoh Cara Pesan</button>
+      <button type="button" class="btn-outline" onclick="toggleManagePanel()">+ Tambah / Kelola Katalog</button>
+      <button type="button" class="btn-outline" onclick="resetDefaultCatalog()">Reset Default</button>
+    </div>
+  </div>
+
+  <!-- Contoh Cara Pesan -->
+  <div id="guide-panel" class="guide-box" style="display:none;">
+    <div class="guide-title">Contoh Cara Pesan di Surya Jaya</div>
+    <ol class="guide-steps">
+      <li><strong>Pilih sayuran, sembako, atau bahan lainnya:</strong> tekan tombol <b>+</b> untuk item harga tetap, atau klik pilihan harga / isi nominal sendiri (misal <code>6000</code>) lalu klik <b>+ Tambah</b>.</li>
+      <li><strong>Lengkapi data pengiriman:</strong> isi nama, pilih wilayah Klari (misal <i>Cibalongsari</i> atau <i>Anggadita</i>), tulis alamat lengkap & patokan, serta pilih jadwal kirim (Pagi/Sore).</li>
+      <li><strong>Pilih pembayaran & kirim bukti:</strong> pilih Transfer BCA / SeaBank / DANA (atas nama <i>Catur Eko Susanto</i>) atau QRIS (NMID: <code>ID1025377815044</code>), lalu klik <b>Pesan via WhatsApp</b> ke <b>08132185034</b> dan kirim bukti bayar di chat.</li>
+    </ol>
+    <div class="refund-note">Catatan: Jika barang kosong uang akan dikembalikan.</div>
+    <div class="sample-wa"><strong>Contoh Pesan yang Terkirim ke WhatsApp (08132185034):</strong>
+Halo Surya Jaya, saya mau pesan sayur & sembako online:
+
+Nama: Ibu Rina
+Wilayah: Cibalongsari (Klari)
+Alamat: Perum Puri Kosambi Blok B4 No. 12, dekat masjid
+Jadwal Kirim: Pagi (06.30 - 09.00 WIB)
+Metode Bayar: Transfer BCA
+
+Rincian Pesanan:
+1. Bayam Hijau Segar - 1 ikat x 2 = Rp 7.000
+2. Cabai Rawit Merah - Request Budget Rp 6.000 x 1 = Rp 6.000
+3. Beras Putih - 1 kg x 1 = Rp 14.500
+
+Estimasi Total: Rp 27.500 (belum termasuk ongkir jika ada)
+Catatan: Cabai yang pedas
+Bukti pembayaran akan saya kirimkan di chat ini.
+Catatan: Jika barang kosong uang akan dikembalikan.</div>
+  </div>
+
+  <!-- Filter Kategori -->
+  <div class="filter-bar">
+    <button type="button" class="filter-btn active" data-cat="all" onclick="setCategoryFilter('all', this)">Semua</button>
+    <button type="button" class="filter-btn" data-cat="sayuran" onclick="setCategoryFilter('sayuran', this)">🥬 Sayuran</button>
+    <button type="button" class="filter-btn" data-cat="sembako" onclick="setCategoryFilter('sembako', this)">🌾 Sembako</button>
+    <button type="button" class="filter-btn" data-cat="ikan-asin" onclick="setCategoryFilter('ikan-asin', this)">🐟 Ikan Asin</button>
+    <button type="button" class="filter-btn" data-cat="ikan-basah" onclick="setCategoryFilter('ikan-basah', this)">🐠 Ikan Basah</button>
+    <button type="button" class="filter-btn" data-cat="sabun" onclick="setCategoryFilter('sabun', this)">🧼 Sabun</button>
+    <button type="button" class="filter-btn" data-cat="bahan-kue-plastik" onclick="setCategoryFilter('bahan-kue-plastik', this)">🧁 Bahan Kue dan Plastik</button>
+    <button type="button" class="filter-btn" data-cat="bumbu-dapur" onclick="setCategoryFilter('bumbu-dapur', this)">🧄 Bumbu Dapur</button>
+  </div>
+
+  <!-- Form Tambah / Edit Item Katalog -->
+  <div id="manage-panel" class="manage-box" style="display:none;">
+    <div class="manage-title" id="manage-panel-title">Tambah Item Baru ke Katalog</div>
+    <input type="hidden" id="edit-product-id" />
+    <div class="manage-grid">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Nama Item *</label>
+        <input type="text" id="prod-name" placeholder="Contoh: Tepung Terigu / Ikan Teri" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Kategori</label>
+        <select id="prod-category">
+          <option value="sayuran">Sayuran</option>
+          <option value="sembako">Sembako</option>
+          <option value="ikan-asin">Ikan Asin</option>
+          <option value="ikan-basah">Ikan Basah</option>
+          <option value="sabun">Sabun</option>
+          <option value="bahan-kue-plastik">Bahan Kue dan Plastik</option>
+          <option value="bumbu-dapur">Bumbu Dapur</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Satuan / Keterangan *</label>
+        <input type="text" id="prod-unit" placeholder="Contoh: 1 kg / 1 pack / Bisa request budget" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Tipe Harga</label>
+        <select id="prod-type" onchange="togglePriceInputs()">
+          <option value="fixed">Harga Tetap (Rp)</option>
+          <option value="variable">Pilihan Budget / Preset</option>
+        </select>
+      </div>
+      <div class="form-group" id="fixed-price-group" style="margin-bottom:0;">
+        <label>Harga Tetap (Rp) *</label>
+        <input type="number" min="500" step="500" id="prod-price" placeholder="Contoh: 15000" />
+      </div>
+      <div class="form-group" id="variable-presets-group" style="display:none; margin-bottom:0;">
+        <label>Pilihan Harga / Preset (pisahkan koma)</label>
+        <input type="text" id="prod-presets" placeholder="Contoh: 5000, 10000, 15000" />
+      </div>
+    </div>
+    <div class="manage-actions">
+      <button type="button" class="btn-primary" id="save-prod-btn" onclick="saveProduct()">Simpan ke Katalog</button>
+      <button type="button" class="btn-secondary" onclick="cancelEditProduct()">Batal / Tutup</button>
+    </div>
+  </div>
+
+  <div class="catalog-box">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Sayuran</th>
+          <th>Pilihan Harga</th>
+        </tr>
+      </thead>
+      <tbody id="product-list"></tbody>
+    </table>
+  </div>
 
   <div class="cart-box">
-    <div class="section-title" style="margin-top:0;">Keranjang Belanja</div>
+    <div class="section-title" style="margin-top:0; margin-bottom:10px;">Keranjang Belanja</div>
     <div id="cart-items"><div style="color:#6b7280; font-size:13px;">Belum ada item yang dipilih.</div></div>
   </div>
 
   <div class="form-box">
-    <div class="section-title" style="margin-top:0;">Data Pengiriman (Area Klari)</div>
+    <div class="section-title" style="margin-top:0; margin-bottom:10px;">Data Pengiriman (Area Klari)</div>
     <div class="form-group">
       <label>Nama Pemesan *</label>
       <input type="text" id="cust-name" placeholder="Contoh: Ibu Rina" />
@@ -98,7 +270,7 @@
   </div>
 
   <div class="pay-box">
-    <div class="section-title" style="margin-top:0;">Metode Pembayaran</div>
+    <div class="section-title" style="margin-top:0; margin-bottom:10px;">Metode Pembayaran</div>
     <div class="form-group">
       <label>Pilih Cara Bayar *</label>
       <select id="pay-method" onchange="togglePaymentDetails()">
@@ -138,15 +310,19 @@
 
     <div id="qris-details" class="qris-wrap" style="display:none;">
       <div style="font-weight:700; font-size:14px; color:#14532d; margin-bottom:4px;">QRIS SURYA JAYA</div>
-      <div style="font-size:12px; color:#6b7280; margin-bottom:8px;">NMID: ID1025373838024</div>
-      <img src="qris-surya-jaya.jpg" alt="QRIS Surya Jaya" onerror="this.style.display='none'; document.getElementById('qris-fallback').style.display='block';" />
-      <div id="qris-fallback" style="display:none; font-size:12px; color:#b45309; padding:8px; background:#fef3c7; border-radius:6px;">
-        Gambar QRIS akan dikirimkan oleh admin di WhatsApp setelah order masuk.
+      <div style="font-size:12px; color:#6b7280; margin-bottom:10px;">NMID: ID1025377815044</div>
+      <div class="qris-canvas">
+        <img id="qris-img" src="qris-surya-jaya.jpg" alt="QRIS Surya Jaya NMID ID1025377815044" style="max-width:210px; width:100%; border-radius:6px;" onerror="this.style.display='none'; document.getElementById('qris-info-box').style.display='block';" />
+      </div>
+      <div id="qris-info-box" style="display:none; font-size:12px; color:#b45309; padding:8px; background:#fef3c7; border-radius:6px; margin-top:8px;">
+        Simpan gambar QRIS kamu dengan nama <strong>qris-surya-jaya.jpg</strong> di folder yang sama dengan file HTML ini agar gambar QR muncul otomatis.
       </div>
       <div style="font-size:12px; color:#4b5563; margin-top:8px;">
-        Screenshot / scan kode QR di atas, lalu kirim bukti bayar saat chat WhatsApp.
+        Scan kode QRIS (NMID: <strong>ID1025377815044</strong>), lalu kirimkan bukti pembayaran ke chat WhatsApp.
       </div>
     </div>
+
+    <div class="refund-note">Catatan: Jika barang kosong uang akan dikembalikan.</div>
   </div>
 </div>
 
@@ -160,28 +336,253 @@
 
 <script>
   const ADMIN_WA = "628132185034";
+  const STORAGE_KEY = "surya_jaya_catalog_v4";
 
-  const products = [
-    { id: 1, name: "Kol Putih Segar", unit: "Sesuai ukuran / budget", type: "variable", presets: [5000, 7000, 10000] },
-    { id: 2, name: "Cabai Rawit Merah", unit: "Bisa request budget", type: "variable", presets: [5000, 10000, 15000] },
-    { id: 3, name: "Bawang Merah", unit: "Bisa request budget", type: "variable", presets: [10000, 15000, 20000] },
-    { id: 4, name: "Bayam Hijau Segar", unit: "1 ikat", type: "fixed", price: 3500 },
-    { id: 5, name: "Kangkung Akar", unit: "1 ikat", type: "fixed", price: 3500 },
-    { id: 6, name: "Paket Sayur Asem", unit: "1 bungkus", type: "fixed", price: 8000 },
-    { id: 7, name: "Ayam Potong Segar", unit: "500 gram", type: "fixed", price: 19000 },
-    { id: 8, name: "Tempe Papan", unit: "1 papan", type: "fixed", price: 5000 }
+  const CATEGORY_LABELS = {
+    "sayuran": "Sayuran",
+    "sembako": "Sembako",
+    "ikan-asin": "Ikan Asin",
+    "ikan-basah": "Ikan Basah",
+    "sabun": "Sabun",
+    "bahan-kue-plastik": "Bahan Kue dan Plastik",
+    "bumbu-dapur": "Bumbu Dapur"
+  };
+
+  const DEFAULT_PRODUCTS = [
+    // Sayuran
+    { id: 1, name: "Kol Putih Segar", category: "sayuran", unit: "Sesuai ukuran / budget", type: "variable", presets: [5000, 7000, 10000] },
+    { id: 2, name: "Cabai Rawit Merah", category: "sayuran", unit: "Bisa request budget", type: "variable", presets: [5000, 10000, 15000] },
+    { id: 3, name: "Bawang Merah", category: "sayuran", unit: "Bisa request budget", type: "variable", presets: [10000, 15000, 20000] },
+    { id: 4, name: "Bayam Hijau Segar", category: "sayuran", unit: "1 ikat", type: "fixed", price: 3500 },
+    { id: 5, name: "Kangkung Akar", category: "sayuran", unit: "1 ikat", type: "fixed", price: 3500 },
+    { id: 6, name: "Paket Sayur Asem", category: "sayuran", unit: "1 bungkus", type: "fixed", price: 8000 },
+    { id: 7, name: "Ayam Potong Segar", category: "sayuran", unit: "500 gram", type: "fixed", price: 19000 },
+    { id: 8, name: "Tempe Papan", category: "sayuran", unit: "1 papan", type: "fixed", price: 5000 },
+    { id: 9, name: "Sawi Putih Segar", category: "sayuran", unit: "Bisa request budget", type: "variable", presets: [5000, 8000, 12000] },
+    { id: 10, name: "Wortel Segar", category: "sayuran", unit: "250 gram / budget", type: "variable", presets: [4000, 7000, 10000] },
+    { id: 11, name: "Kentang Dieng", category: "sayuran", unit: "500 gram / budget", type: "variable", presets: [8000, 12000, 15000] },
+    { id: 12, name: "Tomat Merah", category: "sayuran", unit: "250 gram / budget", type: "variable", presets: [4000, 6000, 10000] },
+    { id: 13, name: "Bawang Putih Kating", category: "sayuran", unit: "250 gram / budget", type: "variable", presets: [10000, 15000, 20000] },
+    { id: 14, name: "Timun Lalap", category: "sayuran", unit: "500 gram", type: "fixed", price: 6000 },
+    { id: 15, name: "Labu Siam", category: "sayuran", unit: "1 buah", type: "fixed", price: 4000 },
+
+    // Sembako
+    { id: 16, name: "Beras Putih", category: "sembako", unit: "1 kg", type: "fixed", price: 14500 },
+    { id: 17, name: "Minyak Goreng Kemasan", category: "sembako", unit: "1 liter", type: "fixed", price: 17500 },
+    { id: 18, name: "Gula Pasir", category: "sembako", unit: "1 kg", type: "fixed", price: 17500 },
+    { id: 19, name: "Telur Ayam Negeri", category: "sembako", unit: "500 gram / budget", type: "variable", presets: [14000, 28000] },
+    { id: 20, name: "Tepung Terigu", category: "sembako", unit: "1 kg", type: "fixed", price: 11000 },
+    { id: 21, name: "Mie Instan", category: "sembako", unit: "1 bungkus", type: "fixed", price: 3500 },
+
+    // Ikan Asin
+    { id: 22, name: "Ikan Teri Medan", category: "ikan-asin", unit: "100 gram / budget", type: "variable", presets: [10000, 15000, 20000] },
+    { id: 23, name: "Ikan Asin Kapasan", category: "ikan-asin", unit: "100 gram / budget", type: "variable", presets: [7000, 10000, 15000] },
+    { id: 24, name: "Ikan Asin Jambal Roti", category: "ikan-asin", unit: "100 gram", type: "fixed", price: 14000 },
+
+    // Ikan Basah
+    { id: 25, name: "Ikan Lele Segar", category: "ikan-basah", unit: "500 gram", type: "fixed", price: 14000 },
+    { id: 26, name: "Ikan Kembung Segar", category: "ikan-basah", unit: "500 gram", type: "fixed", price: 18000 },
+    { id: 27, name: "Ikan Nila Segar", category: "ikan-basah", unit: "500 gram", type: "fixed", price: 17000 },
+
+    // Sabun
+    { id: 28, name: "Sabun Cuci Piring Cair", category: "sabun", unit: "1 pouch / botol", type: "fixed", price: 9000 },
+    { id: 29, name: "Deterjen Bubuk", category: "sabun", unit: "1 bungkus", type: "fixed", price: 6000 },
+    { id: 30, name: "Sabun Mandi Batang", category: "sabun", unit: "1 pcs", type: "fixed", price: 4500 },
+
+    // Bahan Kue dan Plastik
+    { id: 31, name: "Tepung Maizena / Baking Powder", category: "bahan-kue-plastik", unit: "1 pack", type: "fixed", price: 6500 },
+    { id: 32, name: "Gula Halus / Kental Manis", category: "bahan-kue-plastik", unit: "1 pack / kaleng", type: "fixed", price: 12000 },
+    { id: 33, name: "Plastik Kresek (Putih / Hitam)", category: "bahan-kue-plastik", unit: "1 pak", type: "fixed", price: 7000 },
+    { id: 34, name: "Plastik Klip / Mika Kue", category: "bahan-kue-plastik", unit: "1 pak", type: "fixed", price: 8500 },
+
+    // Bumbu Dapur
+    { id: 35, name: "Ketumbar & Merica Bubuk", category: "bumbu-dapur", unit: "1 renceng / pack", type: "fixed", price: 5000 },
+    { id: 36, name: "Lengkuas, Jahe, Kunyit & Serai", category: "bumbu-dapur", unit: "1 paket / budget", type: "variable", presets: [3000, 5000, 10000] },
+    { id: 37, name: "Garam & Penyedap Rasa", category: "bumbu-dapur", unit: "1 bungkus / pack", type: "fixed", price: 3000 }
   ];
 
+  function loadProducts() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  }
+
+  function saveCatalogToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    } catch (e) {}
+  }
+
+  let products = loadProducts();
+  let activeCategory = "all";
   const cart = {};
 
   function formatRupiah(num) {
     return "Rp " + Number(num).toLocaleString("id-ID");
   }
 
-  function copyText(text, label) {
-    navigator.clipboard.writeText(text).then(() => {
-      alert(Nomor ${label} (${text}) berhasil disalin!);
+  function toggleGuidePanel() {
+    const panel = document.getElementById("guide-panel");
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+  }
+
+  function setCategoryFilter(cat, btnEl) {
+    activeCategory = cat;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderProducts();
+  }
+
+  function toggleManagePanel(forceOpen = null) {
+    const panel = document.getElementById("manage-panel");
+    const shouldOpen = forceOpen !== null ? forceOpen : panel.style.display === "none";
+    panel.style.display = shouldOpen ? "block" : "none";
+  }
+
+  function togglePriceInputs() {
+    const type = document.getElementById("prod-type").value;
+    document.getElementById("fixed-price-group").style.display = type === "fixed" ? "block" : "none";
+    document.getElementById("variable-presets-group").style.display = type === "variable" ? "block" : "none";
+  }
+
+  function startEditProduct(id) {
+    const p = products.find(item => item.id === id);
+    if (!p) return;
+    document.getElementById("edit-product-id").value = p.id;
+    document.getElementById("prod-name").value = p.name;
+    document.getElementById("prod-category").value = p.category || "sayuran";
+    document.getElementById("prod-unit").value = p.unit;
+    document.getElementById("prod-type").value = p.type;
+    togglePriceInputs();
+
+    if (p.type === "fixed") {
+      document.getElementById("prod-price").value = p.price || "";
+      document.getElementById("prod-presets").value = "";
+    } else {
+      document.getElementById("prod-presets").value = (p.presets || []).join(", ");
+      document.getElementById("prod-price").value = "";
+    }
+
+    document.getElementById("manage-panel-title").innerText = `Edit Item: ${p.name}`;
+    document.getElementById("save-prod-btn").innerText = "Update Item";
+    toggleManagePanel(true);
+    document.getElementById("manage-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function cancelEditProduct() {
+    document.getElementById("edit-product-id").value = "";
+    document.getElementById("prod-name").value = "";
+    document.getElementById("prod-category").value = "sayuran";
+    document.getElementById("prod-unit").value = "";
+    document.getElementById("prod-type").value = "fixed";
+    document.getElementById("prod-price").value = "";
+    document.getElementById("prod-presets").value = "";
+    document.getElementById("manage-panel-title").innerText = "Tambah Item Baru ke Katalog";
+    document.getElementById("save-prod-btn").innerText = "Simpan ke Katalog";
+    togglePriceInputs();
+    toggleManagePanel(false);
+  }
+
+  function saveProduct() {
+    const editId = document.getElementById("edit-product-id").value;
+    const name = document.getElementById("prod-name").value.trim();
+    const category = document.getElementById("prod-category").value || "sayuran";
+    const unit = document.getElementById("prod-unit").value.trim() || "1 porsi";
+    const type = document.getElementById("prod-type").value;
+
+    if (!name) {
+      alert("Nama item wajib diisi.");
+      return;
+    }
+
+    let newItemData = { name, category, unit, type };
+
+    if (type === "fixed") {
+      const price = Math.round(Number(document.getElementById("prod-price").value));
+      if (!price || price < 500) {
+        alert("Masukkan harga tetap minimal Rp 500.");
+        return;
+      }
+      newItemData.price = price;
+    } else {
+      const rawPresets = document.getElementById("prod-presets").value;
+      const presets = rawPresets
+        .split(",")
+        .map(v => Math.round(Number(v.trim())))
+        .filter(v => v >= 1000);
+
+      if (presets.length === 0) {
+        alert("Masukkan minimal 1 pilihan harga/preset (contoh: 5000, 10000).");
+        return;
+      }
+      newItemData.presets = presets;
+    }
+
+    if (editId) {
+      const idx = products.findIndex(item => item.id === Number(editId));
+      if (idx !== -1) {
+        products[idx] = { ...products[idx], ...newItemData };
+      }
+    } else {
+      const nextId = products.length > 0 ? Math.max(...products.map(item => item.id)) + 1 : 1;
+      products.push({ id: nextId, ...newItemData });
+    }
+
+    saveCatalogToStorage();
+    cancelEditProduct();
+    renderProducts();
+  }
+
+  function deleteProduct(id) {
+    const p = products.find(item => item.id === id);
+    if (!p) return;
+    if (!confirm(`Hapus "${p.name}" dari katalog?`)) return;
+
+    products = products.filter(item => item.id !== id);
+    Object.keys(cart).forEach(key => {
+      if (key.startsWith(`fixed-${id}`) || key.startsWith(`var-${id}-`)) {
+        delete cart[key];
+      }
     });
+
+    saveCatalogToStorage();
+    renderProducts();
+    renderCart();
+  }
+
+  function resetDefaultCatalog() {
+    if (!confirm("Kembalikan daftar katalog ke bawaan awal?")) return;
+    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    saveCatalogToStorage();
+    cancelEditProduct();
+    renderProducts();
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert(`Nomor ${label} (${text}) berhasil disalin!`);
+      }).catch(() => {
+        fallbackCopy(text, label);
+      });
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+    alert(`Nomor ${label} (${text}) berhasil disalin!`);
   }
 
   function togglePaymentDetails() {
@@ -195,41 +596,72 @@
 
   function renderProducts() {
     const list = document.getElementById("product-list");
-    list.innerHTML = products.map(p => {
+    const filtered = activeCategory === "all"
+      ? products
+      : products.filter(item => (item.category || "sayuran") === activeCategory);
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#6b7280; padding:20px;">Belum ada item pada kategori ini.</td></tr>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((p, index) => {
+      const no = index + 1;
+      const catKey = p.category || "sayuran";
+      const catLabel = CATEGORY_LABELS[catKey] || "Sayuran";
+      const catBadge = `<span class="cat-tag cat-${catKey}">${catLabel}</span>`;
+
+      const manageButtons = `
+        <div class="row-manage-btns">
+          <button type="button" class="edit-item-btn" onclick="startEditProduct(${p.id})">Edit</button>
+          <button type="button" class="del-item-btn" onclick="deleteProduct(${p.id})">Hapus</button>
+        </div>
+      `;
+
       if (p.type === "fixed") {
-        const key = fixed-${p.id};
+        const key = `fixed-${p.id}`;
         const currentQty = cart[key] ? cart[key].qty : 0;
         return `
-          <div class="card">
-            <div>
-              <h3>${p.name}</h3>
-              <div class="unit">${p.unit}</div>
-              <div class="price">${formatRupiah(p.price)}</div>
-            </div>
-            <div class="qty-control">
-              <button onclick="changeFixedQty(${p.id}, -1)">-</button>
-              <span id="qty-${key}">${currentQty}</span>
-              <button onclick="changeFixedQty(${p.id}, 1)">+</button>
-            </div>
-          </div>
+          <tr>
+            <td><strong>${no}</strong></td>
+            <td>
+              <div class="veg-name">${p.name}</div>
+              <div class="veg-unit">${p.unit}</div>
+              ${catBadge}
+              ${manageButtons}
+            </td>
+            <td>
+              <div class="fixed-price">${formatRupiah(p.price)}</div>
+              <div class="qty-control">
+                <button type="button" onclick="changeFixedQty(${p.id}, -1)">-</button>
+                <span id="qty-${key}">${currentQty}</span>
+                <button type="button" onclick="changeFixedQty(${p.id}, 1)">+</button>
+              </div>
+            </td>
+          </tr>
         `;
       } else {
-        const presetButtons = (p.presets || []).map(amt =>
-          <button class="preset-btn" onclick="addBudgetItem(${p.id}, ${amt}, 'Opsi')">${formatRupiah(amt)}</button>
+        const presets = (p.presets && p.presets.length > 0) ? p.presets : [5000, 10000];
+        const presetButtons = presets.map(amt =>
+          `<button type="button" class="preset-btn" onclick="addBudgetItem(${p.id}, ${amt}, 'Opsi')">${formatRupiah(amt)}</button>`
         ).join("");
         return `
-          <div class="card">
-            <div>
-              <h3>${p.name}</h3>
-              <div class="unit">${p.unit}</div>
-              <div class="price">Mulai ${formatRupiah(Math.min(...p.presets))} / custom</div>
+          <tr>
+            <td><strong>${no}</strong></td>
+            <td>
+              <div class="veg-name">${p.name}</div>
+              <div class="veg-unit">${p.unit}</div>
+              ${catBadge}
+              ${manageButtons}
+            </td>
+            <td>
               <div class="preset-row">${presetButtons}</div>
-            </div>
-            <div class="budget-row">
-              <input type="number" min="1000" step="500" id="custom-budget-${p.id}" class="budget-input" placeholder="Budget Rp (cth: 6000)" />
-              <button class="add-budget-btn" onclick="addCustomBudget(${p.id})">+ Tambah</button>
-            </div>
-          </div>
+              <div class="budget-row">
+                <input type="number" min="1000" step="500" id="custom-budget-${p.id}" class="budget-input" placeholder="Budget Rp (cth: 6000)" />
+                <button type="button" class="add-budget-btn" onclick="addCustomBudget(${p.id})">+ Tambah</button>
+              </div>
+            </td>
+          </tr>
         `;
       }
     }).join("");
@@ -237,7 +669,8 @@
 
   function changeFixedQty(id, delta) {
     const p = products.find(item => item.id === id);
-    const key = fixed-${p.id};
+    if (!p) return;
+    const key = `fixed-${p.id}`;
     const nextQty = Math.max(0, (cart[key] ? cart[key].qty : 0) + delta);
     if (nextQty === 0) delete cart[key];
     else cart[key] = { name: p.name, variant: p.unit, unitPrice: p.price, qty: nextQty };
@@ -247,20 +680,21 @@
 
   function addBudgetItem(id, amount, mode) {
     const p = products.find(item => item.id === id);
+    if (!p) return;
     const cleanAmount = Math.round(Number(amount));
     if (!cleanAmount || cleanAmount < 1000) {
       alert("Masukkan nominal budget minimal Rp 1.000 ya.");
       return;
     }
-    const variantLabel = mode === "Custom" ? Request Budget ${formatRupiah(cleanAmount)} : Porsi ${formatRupiah(cleanAmount)};
-    const key = var-${p.id}-${cleanAmount}-${mode};
+    const variantLabel = mode === "Custom" ? `Request Budget ${formatRupiah(cleanAmount)}` : `Porsi ${formatRupiah(cleanAmount)}`;
+    const key = `var-${p.id}-${cleanAmount}-${mode}`;
     if (cart[key]) cart[key].qty += 1;
     else cart[key] = { name: p.name, variant: variantLabel, unitPrice: cleanAmount, qty: 1 };
     renderCart();
   }
 
   function addCustomBudget(id) {
-    const input = document.getElementById(custom-budget-${id});
+    const input = document.getElementById(`custom-budget-${id}`);
     addBudgetItem(id, input.value, "Custom");
     input.value = "";
   }
@@ -274,13 +708,19 @@
     renderCart();
   }
 
+  function removeCartItem(key) {
+    delete cart[key];
+    renderProducts();
+    renderCart();
+  }
+
   function renderCart() {
     const container = document.getElementById("cart-items");
     const keys = Object.keys(cart);
     let totalItems = 0, totalPrice = 0;
 
     if (keys.length === 0) {
-      container.innerHTML = <div style="color:#6b7280; font-size:13px;">Belum ada item yang dipilih.</div>;
+      container.innerHTML = `<div style="color:#6b7280; font-size:13px;">Belum ada item yang dipilih.</div>`;
     } else {
       container.innerHTML = keys.map(key => {
         const item = cart[key];
@@ -294,9 +734,9 @@
               <span style="color:#15803d; font-size:13px;">${formatRupiah(item.unitPrice)} x ${item.qty} = <strong>${formatRupiah(sub)}</strong></span>
             </div>
             <div style="display:flex; gap:6px; align-items:center;">
-              <button class="remove-btn" style="background:#e5e7eb; color:#111827;" onclick="updateCartItemQty('${key}', -1)">-</button>
-              <button class="remove-btn" style="background:#dcfce7; color:#166534;" onclick="updateCartItemQty('${key}', 1)">+</button>
-              <button class="remove-btn" onclick="delete cart['${key}']; renderProducts(); renderCart();">Hapus</button>
+              <button type="button" class="remove-btn" style="background:#e5e7eb; color:#111827;" onclick="updateCartItemQty('${key}', -1)">-</button>
+              <button type="button" class="remove-btn" style="background:#dcfce7; color:#166534;" onclick="updateCartItemQty('${key}', 1)">+</button>
+              <button type="button" class="remove-btn" onclick="removeCartItem('${key}')">Hapus</button>
             </div>
           </div>
         `;
@@ -330,11 +770,13 @@
       const item = cart[key];
       const sub = item.unitPrice * item.qty;
       total += sub;
-      orderLines += ${idx + 1}. ${item.name} - ${item.variant} x ${item.qty} = ${formatRupiah(sub)}\n;
+      orderLines += `${idx + 1}. ${item.name} - ${item.variant} x ${item.qty} = ${formatRupiah(sub)}\n`;
     });
 
+    const proofNote = "\nBukti pembayaran akan saya kirimkan di chat ini.\nCatatan: Jika barang kosong uang akan dikembalikan.";
+
     const message =
-`Halo Surya Jaya, saya mau pesan sayur online:
+`Halo Surya Jaya, saya mau pesan sayur & sembako online:
 
 Nama: ${name}
 Wilayah: ${area} (Klari)
@@ -345,9 +787,9 @@ Metode Bayar: ${payMethod}
 Rincian Pesanan:
 ${orderLines}
 Estimasi Total: ${formatRupiah(total)} (belum termasuk ongkir jika ada)
-Catatan: ${note}`;
+Catatan: ${note}${proofNote}`;
 
-    const url = https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)};
+    const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
   }
 
